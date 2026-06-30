@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>chikbear</title>
+
+<!-- Favicon -->
+<link rel="icon" href="favicon.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="favicon.jpg">
+
+<!-- Font Awesome for Social Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    min-height:100vh;
+    background: #ffffff url('background.jpg') no-repeat center center;
+    background-size: cover;
+    overflow-y: auto;
+    font-family:Arial, Helvetica, sans-serif;
+    position: relative;
+    scroll-behavior: smooth;
+}
+
+/* Dark overlay */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: -1;
+}
+
+/* Orange Gradient Navbar */
+.navbar{
+    width:100%;
+    height:65px;
+    background:linear-gradient(90deg,#ff8c00,#ff6a00,#ff4500);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 18px;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+    box-shadow:0 2px 8px rgba(0,0,0,.2);
+}
+
+/* Hamburger Menu */
+.hamburger {
+    width: 35px;
+    height: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    z-index: 1001;
+    padding: 5px 0;
+}
+
+.hamburger span {
+    width: 100%;
+    height: 4px;
+    background: white;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Hamburger Animation */
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Menu Panel (Sky Blue) */
+.menu-panel {
+    position: fixed;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background: #87CEEB;
+    overflow: hidden;
+    transition: height 0.4s ease;
+    z-index: 999;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.menu-panel.active {
+    height: 280px;
+}
+
+/* Menu Content */
+.menu-content {
+    padding: 30px 20px;
+    color: #222;
+    font-size: 18px;
+    display: none;
+}
+
+.menu-panel.active .menu-content {
+    display: block;
+}
+
+/* Simple Text Menu */
+.menu-content ul {
+    list-style: none;
+}
+
+.menu-content li {
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.5);
+    cursor: pointer;
+}
+
+.menu-content li:last-child {
+    border-bottom: none;
+}
+
+/* Glass Blur Box */
+.glass-box {
+    margin: 90px auto 40px;
+    width: 90%;
+    max-width: 800px;
+    padding: 35px 30px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    color: white;
+    text-align: center;
+}
+
+.glass-box h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.glass-box p {
+    font-size: 17px;
+    line-height: 1.6;
+    opacity: 0.95;
+}
+
+/* YouTube Video Container */
+.video-container {
+    margin: 0 auto 50px;
+    width: 90%;
+    max-width: 800px;
+}
+
+.video-box {
+    border: 3px solid rgba(255, 255, 255, 0.4);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.video-box iframe {
+    width: 100%;
+    height: 450px;
+    display: block;
+}
+
+/* Dark Blue Social Navbar */
+.social-navbar {
+    width: 100%;
+    background: #0a2540;
+    padding: 20px 0;
+    margin-top: 30px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.social-navbar .social-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.social-links a {
+    color: white;
+    font-size: 28px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.social-links a:hover {
+    transform: scale(1.3);
+    color: #00bfff;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 20px 0;
+    background: rgba(10, 37, 64, 0.9);
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+}
+
+/* Left Side Container */
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Center Logo */
+.nav-center{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Minecraft Logo */
+.logo{
+    height:42px;
+    width:auto;
+    animation:zoomInOut 2s ease-in-out infinite;
+    user-select:none;
+}
+
+/* Zoom Animation */
+@keyframes zoomInOut{
+    0%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.12);
+    }
+    100%{
+        transform:scale(1);
+    }
+}
+
+/* Right Profile */
+.nav-right{
+    width:50px;
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+}
+
+/* Profile Icon */
+.profile-icon{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #ffffff;
+    cursor:pointer;
+    user-select:none;
+    box-shadow:0 2px 8px rgba(0,0,0,.25);
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Orange Gradient Navbar -->
+<nav class="navbar">
+
+    <!-- Left Side: Hamburger -->
+    <div class="nav-left">
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <!-- Center Logo -->
+    <div class="nav-center">
+        <img src="minecraft_title.png" alt="Minecraft Logo" class="logo">
+    </div>
+
+    <!-- Right Profile -->
+    <div class="nav-right">
+        <img src="favicon.jpg" alt="Profile" class="profile-icon">
+    </div>
+
+</nav>
+
+<!-- Sky Blue Menu Panel -->
+<div class="menu-panel" id="menuPanel">
+    <div class="menu-content">
+        <ul>
+            <li>Home</li>
+            <li>Play</li>
+            <li>News</li>
+            <li>Community</li>
+            <li>Settings</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Glass Blur Box -->
+<div class="glass-box">
+    <h2>WELCOME TO MY SITES</h2>
+    <p>
+        hello My name is chikbear I'm a YouTuber, miner and builder, dont forget to subscribe to my yt channel if interested. thank you all 
+    </p>
+</div>
+
+<!-- YouTube Short Embed -->
+<div class="video-container">
+    <div class="video-box">
+        <iframe 
+            src="https://www.youtube.com/embed/0LFDXQXlMXc" 
+            title="Minecraft Short" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+</div>
+
+<!-- Dark Blue Social Navbar -->
+<nav class="social-navbar">
+    <div class="social-links">
+        <a href="https://www.youtube.com/@chikbear" target="_blank" title="YouTube">
+            <i class="fab fa-youtube"></i>
+        </a>
+        <a href="https://www.tiktok.com/@meadownstudio" target="_blank" title="TikTok">
+            <i class="fab fa-tiktok"></i>
+        </a>
+        <a href="https://www.instagram.com/ben72259?igsh=a211MngxcnYxN3Zy" target="_blank" title="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+    </div>
+</nav>
+
+<!-- Footer -->
+<footer class="footer">
+    All Rights Reserved © 2026
+</footer>
+
+<script>
+// Hamburger Menu Toggle
+const hamburger = document.getElementById('hamburger');
+const menuPanel = document.getElementById('menuPanel');
+
+hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    menuPanel.classList.toggle('active');
+});
+
+// Close menu when clicking outside
+document.addEventListener('click', (e) => {
+    if (!hamburger.contains(e.target) && !menuPanel.contains(e.target)) {
+        hamburger.classList.remove('active');
+        menuPanel.classList.remove('active');
+    }
+});
+</script>
+
+</body>
+</html>
